@@ -4,7 +4,7 @@
 
 Choose a track or use audio from your device. Local files play in the browser. Choose a liquid, switch on Prism, then try Wet and move Viscosity from gentle wobble to sticky tape.
 
-The three films show the original Dry mode on a Mac. The interactive page uses an independent Web Audio interpretation of the tape effect.
+[Watch Dry vs Wet](https://tomislavrupic.github.io/PXL-Secret-Sauce/#films) to hear the Mac plug-in on Capillary II. Wet kicks in at 0:04 and Viscosity reaches 100% in the second pass. The three original films show Dry mode. The interactive page uses an independent Web Audio interpretation of the tape effect.
 
 ## Mac plug-in
 

@@ -10,6 +10,8 @@
     { id: 'capillary-ii', name: 'Capillary II', duration: 31.9 },
     { id: 'meniscus', name: 'Meniscus', duration: 16.867 }
   ];
+  const films = [{id:'dry-vs-wet', name:'Dry vs Wet on Capillary II'}, ...tracks];
+  const comparisonCaptions = video.querySelector('track');
   const presets = [
     [70, 1, 22, 54, 192],
     [82, 1.28, 8, 29, 210],
@@ -311,21 +313,33 @@
       const selected=i===filmIndex,playing=selected&&!video.paused;
       b.setAttribute('aria-pressed',String(selected));
       symbol(b,playing?'pause':'play');
-      b.setAttribute('aria-label',(playing?'Pause ':'Play ')+tracks[i].name+' video');
+      b.setAttribute('aria-label',(playing?'Pause ':'Play ')+films[i].name+' video');
     });
   }
-  video.onplay=()=>{audio.pause();filmState();};
+  video.onplay=()=>{if(!video.paused)audio.pause();filmState();};
   video.onpause=filmState;
   video.onerror=()=>{$('videoError').hidden=false;$('videoError').textContent='Video unavailable. Try another demo.';};
   clips.forEach((b,i)=>b.onclick=()=>{
     if(filmIndex===i && !video.paused) {video.pause();return;}
     if(filmIndex!==i) {
-      filmIndex=i;video.src='media/'+tracks[i].id+'.mp4';
-      video.setAttribute('aria-label','Secret Sauce plug-in playing '+tracks[i].name);
+      filmIndex=i;
+      const film=films[i], comparison=film.id==='dry-vs-wet';
+      video.height=comparison?1440:1086;
+      if(comparison) {
+        video.poster='media/dry-vs-wet.jpg';
+        video.append(comparisonCaptions);
+      } else {
+        comparisonCaptions.remove();
+        if(film.id==='capillary-i')video.poster='media/film.jpg';
+        else video.removeAttribute('poster');
+      }
+      video.src='media/'+film.id+'.mp4';
+      video.setAttribute('aria-label','Secret Sauce playing '+film.name);
     }
     $('videoError').hidden=true;
     audio.pause();
     video.play().catch(e=>{if(e.name!=='AbortError')video.onerror();});
+    if(video.getBoundingClientRect().bottom>innerHeight)video.scrollIntoView({block:'nearest'});
     filmState();
   });
   filmState();

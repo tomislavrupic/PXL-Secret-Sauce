@@ -16,11 +16,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="preload" href="media/Display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=0.2.0">
+  <link rel="stylesheet" href="style.css?v=dry-wet">
   <script src="media/waves.js" defer></script>
   <script src="glass.js" defer></script>
   <script src="wet.js" defer></script>
-  <script src="sauce.js" defer></script>
+  <script src="sauce.js?v=dry-wet" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -110,15 +110,18 @@
   <div class="demoCopy">
     <div class="eyebrow"><b></b>Plug-in demos</div>
     <h2 id="demoTitle">In motion<span>.</span></h2>
-    <p>Three recordings of the original dry plug-in. Follow the kick through the glass. To hear the tape bend, switch on Wet in the <a href="#playground">playground</a>.</p>
+    <p>Hear Capillary II go from Dry to Wet at 0:04. Listen for the pitch to bend as Viscosity climbs to 100%. Then try it yourself in the <a href="#playground">playground</a>.</p>
     <div class="playlist" role="group" aria-label="Play a plug-in video">
-      <button aria-pressed="true" data-take="0"><svg><use href="#play"/></svg>Capillary I<time>0:29</time></button>
-      <button aria-pressed="false" data-take="1"><svg><use href="#play"/></svg>Capillary II<time>0:32</time></button>
-      <button aria-pressed="false" data-take="2"><svg><use href="#play"/></svg>Meniscus<small>Excerpt</small><time>0:17</time></button>
+      <button aria-pressed="true" data-take="0"><svg><use href="#play"/></svg>Dry vs Wet<small>Capillary II</small><time>0:32</time></button>
+      <button aria-pressed="false" data-take="1"><svg><use href="#play"/></svg>Capillary I<small>Dry</small><time>0:29</time></button>
+      <button aria-pressed="false" data-take="2"><svg><use href="#play"/></svg>Capillary II<small>Dry</small><time>0:32</time></button>
+      <button aria-pressed="false" data-take="3"><svg><use href="#play"/></svg>Meniscus<small>Excerpt</small><time>0:17</time></button>
     </div>
   </div>
   <div class="film">
-    <video id="film" aria-label="Secret Sauce plug-in playing Capillary I" playsinline controls width="1440" height="1086" preload="none" poster="media/film.jpg" src="media/capillary-i.mp4"></video>
+    <video id="film" aria-label="Secret Sauce playing Dry vs Wet on Capillary II" playsinline controls width="1440" height="1440" preload="none" poster="media/dry-vs-wet.jpg" src="media/dry-vs-wet.mp4">
+      <track kind="captions" src="media/dry-vs-wet.vtt" srclang="en" label="English">
+    </video>
     <p role="status" id="videoError" hidden></p>
   </div>
 </section>
