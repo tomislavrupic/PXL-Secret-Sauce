@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Secret Sauce — Pixel Records</title>
-  <meta name="description" content="Play music through seven glass circuits. Try four liquids, make bubbles and split the colour with Prism. Leave the mix dry or switch on Wet for unstable tape.">
+  <meta name="description" content="Try Secret Sauce in your browser or download the AU and VST3 for Apple Silicon. Watch sound flow through glass pipes and switch on Wet for unstable tape.">
   <meta name="theme-color" content="#090c10">
   <link rel="canonical" href="https://tomislavrupic.github.io/PXL-Secret-Sauce/">
   <meta property="og:url" content="https://tomislavrupic.github.io/PXL-Secret-Sauce/">
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="preload" href="media/Display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=0.2.0">
   <script src="media/waves.js" defer></script>
   <script src="glass.js" defer></script>
   <script src="wet.js" defer></script>
@@ -30,6 +30,7 @@
   <symbol id="skip" viewBox="0 0 24 24"><path d="M4 5L16 12L4 19Z M18 5h2v14h-2Z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="file" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
   <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M9 2.8A9.5 9.5 0 1 0 21 15a9.5 9.5 0 0 1-12-12.2Z"/></symbol>
@@ -42,7 +43,7 @@
   <nav aria-label="Secret Sauce">
     <a class="current" href="#playground">Playground</a>
     <a href="#films">Demos</a>
-    <a href="#plugin">Plug-in</a>
+    <a href="#plugin" class="getPlugin"><svg aria-hidden="true"><use href="#download"/></svg>Download</a>
     <button id="theme" aria-label="Use light theme" title="Use light theme"><svg><use href="#sun"/></svg></button>
   </nav>
 </header>
@@ -126,12 +127,16 @@
     <div class="eyebrow"><b></b>PXL Secret Sauce</div>
     <h2 id="detailsTitle">Dry or wet<span>?</span></h2>
     <p>Dry runs the lights and leaves your mix untouched. Wet runs the sound through a tape effect. Flow drives it harder. Speed sets the wobble. Air pokes holes in the sound. Turn up Viscosity until the tape starts to stick.</p>
+    <div class="releaseLinks">
+      <a class="downloadMac" href="https://github.com/tomislavrupic/PXL-Secret-Sauce/releases/download/v0.2.0/PXL-Secret-Sauce-0.2.0-Apple-Silicon.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+      <a class="releaseNotes" href="https://github.com/tomislavrupic/PXL-Secret-Sauce/releases/tag/v0.2.0">Installation &amp; notes<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
   </div>
   <dl>
     <div><dt>Format</dt><dd>Audio Unit &amp; VST3</dd></div>
     <div><dt>System</dt><dd>Apple Silicon · macOS 12+</dd></div>
     <div><dt>Channels</dt><dd>Mono &amp; stereo</dd></div>
-    <div><dt>Version</dt><dd>0.2.0 <span>Private preview</span></dd></div>
+    <div><dt>Version</dt><dd>0.2.0 <span>Apple notarized</span></dd></div>
   </dl>
 </section>
 </main>
