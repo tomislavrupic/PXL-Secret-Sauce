@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Sauce — Pixel Records</title>
+  <meta name="description" content="Play music through seven glass circuits. Try four liquids, make bubbles and split the colour with Prism. Leave the mix dry or switch on Wet for unstable tape.">
+  <meta name="theme-color" content="#090c10">
+  <link rel="canonical" href="https://tomislavrupic.github.io/PXL-Secret-Sauce/">
+  <meta property="og:url" content="https://tomislavrupic.github.io/PXL-Secret-Sauce/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Secret Sauce — Pixel Records">
+  <meta property="og:description" content="A plug-in that turns sound into liquid. Perfectly dry until you hit Wet. Try it in your browser.">
+  <meta property="og:image" content="https://tomislavrupic.github.io/PXL-Secret-Sauce/media/share.jpg">
+  <meta property="og:image:alt" content="Secret Sauce by Pixel Records. Coloured liquid swirls through a glass and steel audio machine.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preload" href="media/Display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="media/waves.js" defer></script>
+  <script src="glass.js" defer></script>
+  <script src="wet.js" defer></script>
+  <script src="sauce.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 60 30"><path fill="currentColor" d="M0 30 16 0h12L12 30zm16 0L32 0h12L28 30zm16 0L48 0h12L44 30z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8Q6 2 7.6 3L22 11Q23.5 12 22 13L7.6 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="skip" viewBox="0 0 24 24"><path d="M4 5L16 12L4 19Z M18 5h2v14h-2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M9 2.8A9.5 9.5 0 1 0 21 15a9.5 9.5 0 0 1-12-12.2Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="reduce" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>PIXEL RECORDS</a>
+  <nav aria-label="Secret Sauce">
+    <a class="current" href="#playground">Playground</a>
+    <a href="#films">Demos</a>
+    <a href="#plugin">Plug-in</a>
+    <button id="theme" aria-label="Use light theme" title="Use light theme"><svg><use href="#sun"/></svg></button>
+  </nav>
+</header>
+<main>
+<section id="playground" aria-label="Secret Sauce interactive preview">
+  <div class="wrap">
+    <div class="stage">
+      <div class="intro">
+        <div class="eyebrow"><div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>Liquid audio visualizer</div>
+        <h1>Secret<br><span>Sauce<svg class="splash" viewBox="0 0 86 90" aria-hidden="true">
+          <path d="M6 56C1 38 1 18 9 9 15 2 26 6 26 16 26 26 15 40 6 56ZM16 64C24 43 47 17 61 15 74 13 80 27 71 36 61 45 38 45 16 64ZM21 73C38 63 65 54 74 62 81 68 76 78 67 78 56 78 44 71 21 73Z"/>
+        </svg></span></h1>
+        <p>A plug-in that turns sound into liquid.<br>Perfectly dry. Until you hit <strong>Wet.</strong></p>
+      </div>
+      <figure class="machine" aria-label="Live glass machine">
+        <div class="art">
+          <img width="1086" height="1448" fetchpriority="high" src="media/machine.jpg" alt="Glass pipes loop across a steel audio rack. Liquid and LEDs respond to the music.">
+          <canvas id="glass" width="1086" height="1448" aria-hidden="true"></canvas>
+        </div>
+        <button id="expandView" class="icon" title="Enlarge machine" aria-label="Enlarge machine" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+      </figure>
+      <div class="options">
+        <div class="fluids" role="group" aria-label="Choose a liquid">
+          <button data-fl="0" aria-pressed="true"><i style="--fl:#31dfff"></i>Plasma</button>
+          <button data-fl="1" aria-pressed="false"><i style="--fl:#c6d1de"></i>Mercury</button>
+          <button data-fl="2" aria-pressed="false"><i style="--fl:#ff6520"></i>Lava</button>
+          <button data-fl="3" aria-pressed="false"><i style="--fl:#b2f338"></i>Slime</button>
+        </div>
+        <div class="shaping">
+          <button id="wet" role="switch" aria-checked="false" title="Enable tape saturation, wobble and dropouts"><i aria-hidden="true"></i>Wet</button>
+          <button id="prism" role="switch" aria-checked="false"><i aria-hidden="true"></i>Prism</button>
+          <button id="adjust" aria-expanded="false" aria-controls="sliders"><svg><use href="#tune"/></svg>Adjust flow</button>
+        </div>
+        <div class="wetbar" hidden>
+          <label for="drag">Viscosity</label><input id="drag" type="range" min="0" max="100" step="1" value="54"><output for="drag">54%</output>
+        </div>
+        <section id="sliders" aria-label="Adjust the liquid" hidden>
+          <div class="titlebar"><h2>Liquid controls</h2><button id="reset">Reset</button><button id="closeControls" class="icon" aria-label="Close controls"><svg><use href="#close"/></svg></button></div>
+          <div id="ranges"></div>
+        </section>
+      </div>
+    </div>
+    <div class="player" aria-label="Live preview player" role="group">
+      <audio id="audio" preload="none" src="media/capillary-i.mp3"></audio>
+      <button id="playSound" class="round" aria-label="Play Capillary I"><svg><use href="#play"/></svg></button>
+      <div class="title"><span class="micro" id="trackIndex">Demo 01 / 03</span><strong id="trackName" aria-live="polite">Capillary I</strong></div>
+      <div class="skip">
+        <button id="prev" class="icon" aria-label="Previous track"><svg><use href="#skip"/></svg></button>
+        <button id="next" class="icon" aria-label="Next track"><svg><use href="#skip"/></svg></button>
+      </div>
+      <div class="scrub">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <input id="seek" type="range" min="0" max="28.8" step="0.01" value="0" aria-label="Playback position">
+      </div>
+      <div class="clock"><span id="elapsed">0:00</span><span id="duration">0:29</span></div>
+      <button id="upload" title="Choose audio from your device. It stays in your browser."><svg><use href="#file"/></svg>Use your audio</button>
+      <input id="pick" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aiff" hidden>
+    </div>
+    <p id="status" role="status" hidden></p>
+    <noscript>Enable JavaScript for the interactive machine or use the video controls below.</noscript>
+  </div>
+</section>
+<section class="wrap block" id="films" aria-labelledby="demoTitle">
+  <div class="demoCopy">
+    <div class="eyebrow"><b></b>Plug-in demos</div>
+    <h2 id="demoTitle">In motion<span>.</span></h2>
+    <p>Three recordings of the original dry plug-in. Follow the kick through the glass. To hear the tape bend, switch on Wet in the <a href="#playground">playground</a>.</p>
+    <div class="playlist" role="group" aria-label="Play a plug-in video">
+      <button aria-pressed="true" data-take="0"><svg><use href="#play"/></svg>Capillary I<time>0:29</time></button>
+      <button aria-pressed="false" data-take="1"><svg><use href="#play"/></svg>Capillary II<time>0:32</time></button>
+      <button aria-pressed="false" data-take="2"><svg><use href="#play"/></svg>Meniscus<small>Excerpt</small><time>0:17</time></button>
+    </div>
+  </div>
+  <div class="film">
+    <video id="film" aria-label="Secret Sauce plug-in playing Capillary I" playsinline controls width="1440" height="1086" preload="none" poster="media/film.jpg" src="media/capillary-i.mp4"></video>
+    <p role="status" id="videoError" hidden></p>
+  </div>
+</section>
+<section id="plugin" class="wrap block" aria-labelledby="detailsTitle">
+  <div>
+    <div class="eyebrow"><b></b>PXL Secret Sauce</div>
+    <h2 id="detailsTitle">Dry or wet<span>?</span></h2>
+    <p>Dry runs the lights and leaves your mix untouched. Wet runs the sound through a tape effect. Flow drives it harder. Speed sets the wobble. Air pokes holes in the sound. Turn up Viscosity until the tape starts to stick.</p>
+  </div>
+  <dl>
+    <div><dt>Format</dt><dd>Audio Unit &amp; VST3</dd></div>
+    <div><dt>System</dt><dd>Apple Silicon · macOS 12+</dd></div>
+    <div><dt>Channels</dt><dd>Mono &amp; stereo</dd></div>
+    <div><dt>Version</dt><dd>0.2.0 <span>Private preview</span></dd></div>
+  </dl>
+</section>
+</main>
+<footer class="wrap">
+  <span><svg aria-hidden="true"><use href="#logo"/></svg>Pixel Records <em>/</em> Šibenik, Croatia</span>
+  <a href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</footer>
+<div class="drop" hidden>Drop audio to play it locally</div>
+</body>
+</html>
